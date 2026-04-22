@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carey Israel — Electrical Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:    #060911;
+  --deep:     #09111F;
+  --navy:     #0C1D35;
+  --blue:     #1A6FFF;
+  --cyan:     #00E5FF;
+  --amber:    #FFB300;
+  --green:    #00E676;
+  --magenta:  #FF2D78;
+  --purple:   #BF5FFF;
+  --orange:   #FF6B35;
+  --teal:     #00D4AA;
+  --rose:     #FF4D6D;
+  --lime:     #C6FF00;
+  --white:    #EEF4FF;
+  --muted:    #6B80A0;
+  --card:     #0B1626;
+  --card2:    #0E1D30;
+  --border:   rgba(0,229,255,0.14);
+  --glow:     0 0 24px rgba(0,229,255,0.22);
+  --glow-mg:  0 0 24px rgba(255,45,120,0.2);
+  --glow-pu:  0 0 24px rgba(191,95,255,0.2);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 10pt;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ══ KEYFRAMES ══════════════════════════════════════════ */
+
+/* Current flowing along a border — dash-offset march */
+@keyframes current-flow {
+  0%   { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Slow glow breathe */
+@keyframes glow-breathe {
+  0%,100% { box-shadow: 0 0 6px rgba(0,212,255,0.15), 0 0 0px rgba(0,212,255,0); }
+  50%     { box-shadow: 0 0 18px rgba(0,212,255,0.45), 0 0 36px rgba(0,212,255,0.12); }
+}
+
+
+/* Scan-line sweep top→bottom */
+@keyframes scan-line {
+  0%   { top: -4px; opacity: 0.6; }
+  50%  { opacity: 0.3; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Voltage counter flicker */
+@keyframes volt-flicker {
+  0%,90%,100% { opacity: 1; }
+  91%         { opacity: 0.3; }
+  93%         { opacity: 1; }
+  96%         { opacity: 0.5; }
+  98%         { opacity: 1; }
+}
+
+/* Slide-up entrance */
+@keyframes slide-up {
+  from { opacity:0; transform: translateY(18px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* Fade-in entrance */
+@keyframes fade-in {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* Electric border march — left→right shimmer */
+@keyframes border-march {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Signal ping on circuit dots */
+@keyframes signal-ping {
+  0%   { transform: scale(1);   opacity: 1; }
+  70%  { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(1);   opacity: 0; }
+}
+
+/* Oscilloscope wave wander */
+@keyframes osc-wander {
+  0%,100% { d: path("M0,16 Q20,4 40,16 Q60,28 80,16 Q100,4 120,16 Q140,28 160,16"); }
+  50%     { d: path("M0,16 Q20,28 40,16 Q60,4 80,16 Q100,28 120,16 Q140,4 160,16"); }
+}
+
+/* Subtle row highlight sweep for bullets */
+@keyframes row-scan {
+  0%   { background-position: -100% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ══ GRID BACKGROUND ═══════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Animated circuit traces overlay */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(90deg, transparent 0%, rgba(0,212,255,0.06) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: border-march 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ══ HEADER ════════════════════════════════════════════ */
+.header {
+  position: relative; z-index: 2;
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 50%, rgba(0,229,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 20%, rgba(191,95,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 50% at 90% 80%, rgba(255,45,120,0.06) 0%, transparent 60%),
+    linear-gradient(160deg, #0C1D35 0%, #080E1C 60%, #050810 100%);
+  border-bottom: 1px solid rgba(0,229,255,0.2);
+  padding: 0;
+  overflow: hidden;
+}
+/* Scan-line that sweeps down the header */
+.header .scan-overlay {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.6), transparent);
+  animation: scan-line 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 0;
+}
+
+.header-left {
+  padding: 44px 52px 36px;
+  position: relative;
+  animation: slide-up 0.7s ease both;
+}
+
+/* diagonal accent stripe */
+.header-left::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,212,255,0.02), transparent);
+  pointer-events: none;
+}
+
+/* diagonal accent stripe */
+.header-left::after {
+  content: '';
+  position: absolute;
+  top: 0; right: -1px; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cyan), var(--blue));
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 2px;
+  padding: 5px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8pt;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  animation: glow-breathe 4s ease-in-out infinite;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(0.8); }
+}
+
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 54pt;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+h1 span {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,229,255,0.4));
+}
+
+.subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16pt;
+  font-weight: 400;
+  background: linear-gradient(90deg, var(--amber) 0%, var(--magenta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+.contact-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9pt;
+  color: var(--muted);
+}
+.contact-chip strong { color: var(--white); font-weight: 500; }
+.contact-chip .dot {
+  width: 4px; height: 4px;
+  background: var(--cyan);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Right panel – electrical circuit graphic */
+.header-right {
+  width: 280px;
+  padding: 28px 36px 28px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: rgba(11,110,253,0.05);
+  border-left: 1px solid var(--border);
+  gap: 14px;
+  animation: fade-in 1s ease 0.3s both;
+}
+
+.stat-chip {
+  background: var(--card);
+  border: 1px solid rgba(0,229,255,0.15);
+  border-left: 3px solid var(--cyan);
+  padding: 10px 16px;
+  width: 100%;
+  border-radius: 3px;
+  animation: glow-breathe 3s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.stat-chip:hover { transform: translateX(3px); }
+.stat-chip:nth-child(1) { border-left-color: var(--cyan);    animation-delay: 0s; }
+.stat-chip:nth-child(2) { border-left-color: var(--purple);  animation-delay: 0.75s; }
+.stat-chip:nth-child(3) { border-left-color: var(--amber);   animation-delay: 1.5s; }
+.stat-chip:nth-child(4) { border-left-color: var(--green);   animation-delay: 2.25s; }
+.stat-chip .stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--cyan);
+  line-height: 1;
+  animation: volt-flicker 6s ease-in-out infinite;
+}
+.stat-chip:nth-child(1) .stat-num { color: var(--cyan); }
+.stat-chip:nth-child(2) .stat-num { color: var(--purple); }
+.stat-chip:nth-child(3) .stat-num { color: var(--amber); }
+.stat-chip:nth-child(4) .stat-num { color: var(--green); }
+.stat-chip .stat-label {
+  font-size: 8pt;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* ══ SYM STRIP ═════════════════════════════════════════ */
+.sym-strip {
+  background: linear-gradient(90deg, #0A1525 0%, #0C1D30 50%, #0A1525 100%);
+  border-bottom: 1px solid rgba(0,229,255,0.12);
+  padding: 14px 52px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  position: relative; z-index: 2;
+  overflow-x: auto;
+}
+.sym-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  flex-shrink: 0;
+}
+.sym-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7pt;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+/* Colour the sym strip items */
+.sym-strip .sym-item:nth-child(3n+1) svg { stroke: var(--cyan); }
+.sym-strip .sym-item:nth-child(3n+2) svg { stroke: var(--amber); }
+.sym-strip .sym-item:nth-child(3n)   svg { stroke: var(--green); }
+.sym-strip .sym-item:nth-child(3n+1) .sym-label { color: var(--cyan); }
+.sym-strip .sym-item:nth-child(3n+2) .sym-label { color: var(--amber); }
+.sym-strip .sym-item:nth-child(3n)   .sym-label { color: var(--green); }
+
+/* ══ BODY ══════════════════════════════════════════════ */
+.body-wrap {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+/* ── SIDEBAR ──────────────────────────────────────────── */
+.sidebar {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(191,95,255,0.05) 0%, transparent 70%),
+    linear-gradient(180deg, #0C1A2E 0%, #09111F 100%);
+  border-right: 1px solid rgba(0,229,255,0.1);
+  padding: 32px 24px;
+  min-height: 100%;
+}
+
+.side-sec { margin-bottom: 30px; }
+
+.side-heading {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7.5pt;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.side-heading::before {
+  content: '';
+  display: block;
+  width: 20px; height: 2px;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+/* Colour each side-heading differently */
+.side-sec:nth-child(1) .side-heading { color: var(--cyan);    }
+.side-sec:nth-child(1) .side-heading::before { background: var(--cyan); }
+.side-sec:nth-child(2) .side-heading { color: var(--purple);  }
+.side-sec:nth-child(2) .side-heading::before { background: var(--purple); }
+.side-sec:nth-child(3) .side-heading { color: var(--amber);   }
+.side-sec:nth-child(3) .side-heading::before { background: var(--amber); }
+.side-sec:nth-child(4) .side-heading { color: var(--green);   }
+.side-sec:nth-child(4) .side-heading::before { background: var(--green); }
+
+.skill-tag {
+  display: inline-block;
+  margin: 3px 3px 3px 0;
+  padding: 4px 10px;
+  font-size: 8pt;
+  font-weight: 500;
+  color: var(--cyan);
+  background: rgba(0,212,255,0.07);
+  border: 1px solid rgba(0,212,255,0.22);
+  border-radius: 2px;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.skill-tag:nth-child(3n+1) { color: var(--cyan);    background: rgba(0,212,255,0.07);    border-color: rgba(0,212,255,0.22); }
+.skill-tag:nth-child(3n+2) { color: var(--amber);   background: rgba(255,170,0,0.07);    border-color: rgba(255,170,0,0.22); }
+.skill-tag:nth-child(3n)   { color: var(--green);   background: rgba(0,230,118,0.07);    border-color: rgba(0,230,118,0.22); }
+.skill-tag:nth-child(5n)   { color: var(--purple);  background: rgba(168,85,247,0.07);   border-color: rgba(168,85,247,0.22); }
+.skill-tag:nth-child(7n)   { color: var(--orange);  background: rgba(255,107,53,0.07);   border-color: rgba(255,107,53,0.22); }
+.skill-tag:hover {
+  filter: brightness(1.3);
+  box-shadow: 0 0 10px currentColor;
+  transform: scale(1.04);
+}
+
+.side-list { list-style: none; }
+.side-list li {
+  font-size: 9pt;
+  color: #9DB0C4;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+.side-list li::before {
+  content: '//';
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8pt;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.edu-block {
+  padding: 12px 14px;
+  background: rgba(11,110,253,0.07);
+  border: 1px solid rgba(11,110,253,0.2);
+  border-left: 3px solid var(--blue);
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+.edu-block:nth-child(1) { border-left-color: var(--cyan);   background: rgba(0,212,255,0.05); }
+.edu-block:nth-child(2) { border-left-color: var(--purple); background: rgba(168,85,247,0.05); border-color: rgba(168,85,247,0.2); }
+.edu-block .deg {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.35;
+}
+.edu-block .inst {
+  font-size: 8.5pt;
+  color: var(--cyan);
+  margin-top: 3px;
+}
+.edu-block .year {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7.5pt;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 8.5pt;
+  color: #9DB0C4;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.cert-item::before {
+  content: '▸';
+  font-size: 8pt;
+  flex-shrink: 0;
+}
+.cert-item:nth-child(1)::before { color: var(--cyan); }
+.cert-item:nth-child(2)::before { color: var(--amber); }
+.cert-item:nth-child(3)::before { color: var(--magenta); }
+.cert-item:nth-child(4)::before { color: var(--purple); }
+.cert-item:nth-child(5)::before { color: var(--green); }
+.cert-item:nth-child(6)::before { color: var(--orange); }
+.cert-item:nth-child(7)::before { color: var(--teal); }
+
+/* ── MAIN ─────────────────────────────────────────────── */
+.main {
+  padding: 36px 44px;
+  background:
+    radial-gradient(ellipse 50% 30% at 80% 10%, rgba(0,229,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 25% at 20% 70%, rgba(191,95,255,0.03) 0%, transparent 60%),
+    transparent;
+}
+
+.section { margin-bottom: 36px; }
+
+.sec-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sec-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+}
+.sec-heading .hl { color: var(--cyan); }
+
+/* Colour each section heading differently */
+.section:nth-child(1) .sec-heading .hl { color: var(--cyan); }
+.section:nth-child(2) .sec-heading .hl { color: var(--amber); }
+.section:nth-child(2) .sec-heading::after { background: linear-gradient(90deg, rgba(255,170,0,0.3), transparent); }
+.section:nth-child(3) .sec-heading .hl { color: var(--magenta); }
+.section:nth-child(3) .sec-heading::after { background: linear-gradient(90deg, rgba(255,45,120,0.25), transparent); }
+.section:nth-child(4) .sec-heading .hl { color: var(--purple); }
+.section:nth-child(4) .sec-heading::after { background: linear-gradient(90deg, rgba(168,85,247,0.25), transparent); }
+
+/* profile */
+.profile-card {
+  background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, rgba(191,95,255,0.04) 100%);
+  border: 1px solid rgba(0,229,255,0.2);
+  border-left: 4px solid var(--cyan);
+  padding: 22px 26px;
+  border-radius: 4px;
+  font-size: 10pt;
+  color: #C8D8EE;
+  line-height: 1.78;
+  box-shadow: inset 0 0 40px rgba(0,229,255,0.02);
+}
+.profile-card strong { color: var(--white); }
+
+/* competency grid */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.comp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.comp-card:hover {
+  border-color: rgba(0,212,255,0.5);
+  box-shadow: 0 0 16px rgba(0,212,255,0.18), inset 0 0 20px rgba(0,212,255,0.04);
+  transform: translateY(-2px);
+}
+/* Shimmer sweep on hover */
+.comp-card::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; bottom: 0;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.07), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.comp-card:hover::after { left: 150%; }
+.comp-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.comp-card.c1 { background: linear-gradient(135deg, rgba(0,229,255,0.06) 0%, var(--card) 60%); }
+.comp-card.c2 { background: linear-gradient(135deg, rgba(255,179,0,0.06) 0%, var(--card) 60%); }
+.comp-card.c3 { background: linear-gradient(135deg, rgba(0,230,118,0.06) 0%, var(--card) 60%); }
+.comp-card.c4 { background: linear-gradient(135deg, rgba(255,45,120,0.06) 0%, var(--card) 60%); }
+.comp-card.c5 { background: linear-gradient(135deg, rgba(191,95,255,0.06) 0%, var(--card) 60%); }
+.comp-card.c6 { background: linear-gradient(135deg, rgba(255,107,53,0.06) 0%, var(--card) 60%); }
+
+.comp-card.c1::before { background: linear-gradient(90deg, var(--cyan), #1A6FFF); }
+.comp-card.c2::before { background: linear-gradient(90deg, var(--amber), var(--orange)); }
+.comp-card.c3::before { background: linear-gradient(90deg, var(--green), var(--teal)); }
+.comp-card.c4::before { background: linear-gradient(90deg, var(--magenta), var(--purple)); }
+.comp-card.c5::before { background: linear-gradient(90deg, var(--purple), #1A6FFF); }
+.comp-card.c6::before { background: linear-gradient(90deg, var(--orange), var(--amber)); }
+
+.comp-card.c1 .comp-icon { text-shadow: 0 0 14px var(--cyan); }
+.comp-card.c2 .comp-icon { text-shadow: 0 0 14px var(--amber); }
+.comp-card.c3 .comp-icon { text-shadow: 0 0 14px var(--green); }
+.comp-card.c4 .comp-icon { text-shadow: 0 0 14px var(--magenta); }
+.comp-card.c5 .comp-icon { text-shadow: 0 0 14px var(--purple); }
+.comp-card.c6 .comp-icon { text-shadow: 0 0 14px var(--orange); }
+
+/* Comp name tints per card */
+.comp-card.c1 .comp-name { color: var(--cyan); }
+.comp-card.c2 .comp-name { color: var(--amber); }
+.comp-card.c3 .comp-name { color: var(--green); }
+.comp-card.c4 .comp-name { color: var(--magenta); }
+.comp-card.c5 .comp-name { color: var(--purple); }
+.comp-card.c6 .comp-name { color: var(--orange); }
+
+.comp-icon {
+  font-size: 18pt;
+  margin-bottom: 8px;
+  display: block;
+}
+.comp-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.comp-desc {
+  font-size: 8.5pt;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* experience timeline */
+.exp-item {
+  position: relative;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin-bottom: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  animation: slide-up 0.6s ease both;
+}
+.exp-item:nth-child(2) { animation-delay: 0.1s; }
+.exp-item:nth-child(3) { animation-delay: 0.2s; }
+.exp-item:hover {
+  border-color: rgba(0,212,255,0.3);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,212,255,0.08);
+}
+.exp-item.featured {
+  border-color: rgba(0,212,255,0.35);
+  box-shadow: var(--glow);
+  animation: slide-up 0.6s ease both, glow-breathe 4s ease-in-out 1s infinite;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exp-title-line { display: flex; align-items: center; gap: 10px; }
+.exp-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.featured-badge {
+  background: rgba(0,212,255,0.12);
+  border: 1px solid rgba(0,212,255,0.4);
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7pt;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+}
+.exp-company {
+  font-size: 9.5pt;
+  font-weight: 500;
+  color: var(--cyan);
+  margin-top: 3px;
+}
+.exp-date {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8.5pt;
+  color: var(--amber);
+  white-space: nowrap;
+  padding: 4px 12px;
+  background: rgba(255,179,0,0.08);
+  border: 1px solid rgba(255,179,0,0.25);
+  border-radius: 2px;
+}
+.exp-item.featured .exp-date {
+  color: var(--cyan);
+  background: rgba(0,229,255,0.08);
+  border-color: rgba(0,229,255,0.3);
+}
+.exp-item.featured .exp-company { color: var(--teal); }
+
+.exp-bullets { list-style: none; }
+.exp-bullets li {
+  font-size: 9.5pt;
+  color: #B0C4D8;
+  padding: 5px 0 5px 20px;
+  position: relative;
+  line-height: 1.55;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: color 0.2s, padding-left 0.2s;
+}
+.exp-bullets li:last-child { border-bottom: none; }
+.exp-bullets li:hover {
+  color: var(--white);
+  padding-left: 24px;
+}
+.exp-bullets li::before {
+  content: '›';
+  position: absolute; left: 4px;
+  color: var(--cyan);
+  font-size: 13pt;
+  line-height: 1.2;
+  transition: left 0.2s, text-shadow 0.2s;
+}
+.exp-bullets li:hover::before {
+  left: 6px;
+  text-shadow: 0 0 8px var(--cyan);
+}
+.exp-bullets li strong { color: var(--white); font-weight: 600; }
+
+/* meeting tags */
+.mtg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.mtg-tag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8pt;
+  font-family: 'Share Tech Mono', monospace;
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  transition: filter 0.2s, box-shadow 0.2s;
+}
+.mtg-tag:hover { filter: brightness(1.3); }
+.mtg-tag::before { content: '●'; font-size: 6pt; animation: pulse 2s infinite; }
+
+.mtg-cyan    { color: var(--cyan);    background: rgba(0,212,255,0.08);   border: 1px solid rgba(0,212,255,0.3); }
+.mtg-cyan::before { color: var(--cyan); }
+.mtg-amber   { color: var(--amber);   background: rgba(255,170,0,0.08);   border: 1px solid rgba(255,170,0,0.3); }
+.mtg-amber::before { color: var(--amber); }
+.mtg-magenta { color: var(--magenta); background: rgba(255,45,120,0.08);  border: 1px solid rgba(255,45,120,0.3); }
+.mtg-magenta::before { color: var(--magenta); }
+.mtg-purple  { color: var(--purple);  background: rgba(168,85,247,0.08);  border: 1px solid rgba(168,85,247,0.3); }
+.mtg-purple::before { color: var(--purple); }
+.mtg-green   { color: var(--green);   background: rgba(0,230,118,0.08);   border: 1px solid rgba(0,230,118,0.3); }
+.mtg-green::before { color: var(--green); }
+
+/* symbols legend */
+.sym-legend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.sym-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.sym-card:hover {
+  border-color: rgba(0,212,255,0.5);
+  box-shadow: 0 0 16px rgba(0,212,255,0.2);
+  transform: translateY(-3px);
+}
+.sym-card svg {
+  transition: filter 0.3s;
+}
+.sym-card:hover svg {
+  filter: drop-shadow(0 0 4px rgba(0,212,255,0.7));
+}
+.sym-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7.5pt;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ══ FOOTER ════════════════════════════════════════════ */
+.footer {
+  background: linear-gradient(90deg, #080E1C 0%, #0C1625 50%, #080E1C 100%);
+  border-top: 1px solid rgba(0,229,255,0.15);
+  padding: 18px 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative; z-index: 2;
+}
+.footer-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.footer-name span {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-contact {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8pt;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.8;
+}
+.footer-contact strong { color: var(--cyan); }
+/* ══ MODAL EXPAND SYSTEM ══════════════════════════════ */
+.expandable {
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.expandable:hover {
+  border-color: rgba(0,229,255,0.5) !important;
+}
+.expandable::after {
+  content: '⤢';
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 11pt;
+  color: rgba(0,229,255,0.4);
+  transition: color 0.2s, transform 0.2s;
+  pointer-events: none;
+  line-height: 1;
+}
+.expandable:hover::after {
+  color: var(--cyan);
+  transform: scale(1.2);
+}
+
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 8, 18, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  animation: fade-in 0.2s ease;
+}
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 70%),
+    linear-gradient(160deg, #0E1E35 0%, #09131F 100%);
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: 8px;
+  padding: 36px 40px 32px;
+  max-width: 760px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 0 60px rgba(0,229,255,0.12), 0 32px 80px rgba(0,0,0,0.6);
+  animation: slide-up 0.25s ease;
+}
+
+/* Custom scrollbar inside modal */
+.modal-box::-webkit-scrollbar { width: 4px; }
+.modal-box::-webkit-scrollbar-track { background: transparent; }
+.modal-box::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 2px; }
+
+.modal-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--white);
+  padding-right: 44px;
+}
+.modal-subtitle {
+  font-size: 9.5pt;
+  color: var(--teal);
+  margin-bottom: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+}
+.modal-body {
+  font-size: 10.5pt;
+  color: #C8D8EE;
+  line-height: 1.8;
+}
+.modal-body strong { color: var(--white); }
+.modal-body ul { list-style: none; margin-top: 12px; }
+.modal-body ul li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  line-height: 1.6;
+}
+.modal-body ul li::before {
+  content: '›';
+  position: absolute; left: 4px;
+  color: var(--cyan);
+  font-size: 13pt;
+  line-height: 1.2;
+}
+
+/* Close button */
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(0,229,255,0.25);
+  color: var(--cyan);
+  font-size: 16pt;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  z-index: 10;
+}
+.modal-close:hover {
+  background: rgba(255,45,120,0.15);
+  border-color: var(--magenta);
+  color: var(--magenta);
+  box-shadow: 0 0 12px rgba(255,45,120,0.3);
+  transform: rotate(90deg);
+}
+
+/* Back button (top-left inside modal) */
+.modal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8pt;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.03);
+  transition: color 0.2s, border-color 0.2s;
+}
+.modal-back:hover {
+  color: var(--cyan);
+  border-color: rgba(0,229,255,0.3);
+}
+.modal-back::before { content: '← '; }
+
+/* Divider inside modal */
+.modal-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin: 16px 0;
+}
+/* ══ AWARDS & RECOGNITION ════════════════════════════ */
+.awards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.award-card {
+  background: linear-gradient(135deg, rgba(255,179,0,0.05) 0%, rgba(191,95,255,0.05) 100%);
+  border: 1px solid rgba(255,179,0,0.25);
+  border-left: 4px solid var(--amber);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.award-card:hover {
+  border-color: rgba(255,179,0,0.55);
+  box-shadow: 0 0 20px rgba(255,179,0,0.12);
+  transform: translateY(-2px);
+}
+.award-card:nth-child(2) {
+  border-left-color: var(--purple);
+  background: linear-gradient(135deg, rgba(191,95,255,0.05) 0%, rgba(0,229,255,0.04) 100%);
+  border-color: rgba(191,95,255,0.25);
+}
+.award-card:nth-child(2):hover {
+  border-color: rgba(191,95,255,0.55);
+  box-shadow: 0 0 20px rgba(191,95,255,0.12);
+}
+.award-icon {
+  font-size: 22pt;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+  filter: drop-shadow(0 0 6px rgba(255,179,0,0.5));
+}
+.award-card:nth-child(2) .award-icon {
+  filter: drop-shadow(0 0 6px rgba(191,95,255,0.5));
+}
+.award-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.award-card:nth-child(2) .award-title { color: var(--purple); }
+.award-org {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 7.5pt;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.award-desc {
+  font-size: 9pt;
+  color: #A8BDD4;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<div class="header">
+  <div class="scan-overlay"></div>
+  <div class="header-inner">
+    <div class="header-left">
+
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Electrical Engineering Portfolio
+      </div>
+      <h1>Carey<br><span>Israel</span></h1>
+      <div class="subtitle">Assembly · Testing · Quality</div>
+      <div class="contact-row">
+        <div class="contact-chip">
+          <span class="dot"></span>
+          <strong>Perth, ON</strong>
+        </div>
+        <div class="contact-chip">
+          <span class="dot"></span>
+          <strong>(647)-746-1311</strong>
+        </div>
+        <div class="contact-chip">
+          <span class="dot"></span>
+          <strong>careyisrael3@gmail.com</strong>
+        </div>
+        <div class="contact-chip">
+          <span class="dot"></span>
+          <strong>Working Towards P.Eng · IEEE Member · OSPE Member</strong>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="stat-chip">
+        <div class="stat-num">M.Eng</div>
+        <div class="stat-label">Electrical &amp; Computer Eng.</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num">LV / MV</div>
+        <div class="stat-label">Panel Assembly &amp; Testing</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num">CEC · CSA · UL</div>
+        <div class="stat-label">Standards Compliance</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num">PLC · HMI</div>
+        <div class="stat-label">Automation &amp; Robotics</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SYMBOL STRIP ════════════ -->
+<div class="sym-strip">
+
+  <div class="sym-item">
+    <svg width="48" height="22" viewBox="0 0 48 22" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <line x1="0" y1="11" x2="10" y2="11"/>
+      <rect x="10" y="4" width="28" height="14" rx="1"/>
+      <line x1="38" y1="11" x2="48" y2="11"/>
+    </svg>
+    <span class="sym-label">Resistor</span>
+  </div>
+  <div class="sym-item">
+    <svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <line x1="0" y1="11" x2="16" y2="11"/>
+      <line x1="16" y1="3" x2="16" y2="19"/>
+      <line x1="20" y1="3" x2="20" y2="19"/>
+      <line x1="20" y1="11" x2="40" y2="11"/>
+    </svg>
+    <span class="sym-label">Capacitor</span>
+  </div>
+  <div class="sym-item">
+    <svg width="52" height="22" viewBox="0 0 52 22" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <line x1="0" y1="11" x2="6" y2="11"/>
+      <path d="M6,11 Q9,3 12,11 Q15,19 18,11 Q21,3 24,11 Q27,19 30,11 Q33,3 36,11 Q39,19 42,11"/>
+      <line x1="42" y1="11" x2="52" y2="11"/>
+    </svg>
+    <span class="sym-label">Inductor</span>
+  </div>
+  <div class="sym-item">
+    <svg width="30" height="28" viewBox="0 0 30 28" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <line x1="15" y1="0" x2="15" y2="10"/>
+      <line x1="4" y1="10" x2="26" y2="10"/>
+      <line x1="7" y1="16" x2="23" y2="16"/>
+      <line x1="11" y1="22" x2="19" y2="22"/>
+    </svg>
+    <span class="sym-label">Ground</span>
+  </div>
+  <div class="sym-item">
+    <svg width="52" height="26" viewBox="0 0 52 26" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <line x1="0" y1="13" x2="8" y2="13"/>
+      <path d="M8,13 Q11,5 14,13 Q17,21 20,13 Q23,5 26,13"/>
+      <path d="M26,13 Q29,5 32,13 Q35,21 38,13 Q41,5 44,13"/>
+      <line x1="44" y1="13" x2="52" y2="13"/>
+      <line x1="26" y1="4" x2="26" y2="22" stroke-dasharray="3,2"/>
+    </svg>
+    <span class="sym-label">Transformer</span>
+  </div>
+  <div class="sym-item">
+    <svg width="46" height="26" viewBox="0 0 46 26" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <line x1="0" y1="13" x2="13" y2="13"/>
+      <circle cx="23" cy="13" r="9"/>
+      <line x1="17" y1="19" x2="29" y2="7"/>
+      <line x1="32" y1="13" x2="46" y2="13"/>
+    </svg>
+    <span class="sym-label">C/Breaker</span>
+  </div>
+  <div class="sym-item">
+    <svg width="36" height="26" viewBox="0 0 36 26" fill="none" stroke="#00D4FF" stroke-width="1.6">
+      <circle cx="18" cy="13" r="10"/>
+      <text x="12" y="18" font-size="11" fill="#00D4FF" stroke="none" font-family="Share Tech Mono, monospace" font-weight="bold">M</text>
+      <line x1="0" y1="13" x2="8" y2="13"/>
+      <line x1="28" y1="13" x2="36" y2="13"/>
+    </svg>
+    <span class="sym-label">Motor</span>
+  </div>
+  <div class="sym-item">
+    <svg width="46" height="26" viewBox="0 0 46 26" fill="none" stroke="#FFAA00" stroke-width="1.6">
+      <line x1="0" y1="13" x2="10" y2="13"/>
+      <rect x="10" y="5" width="12" height="16" rx="1"/>
+      <line x1="22" y1="5" x2="22" y2="21"/>
+      <line x1="22" y1="13" x2="46" y2="13"/>
+      <line x1="14" y1="8" x2="18" y2="12"/><line x1="18" y1="8" x2="14" y2="12"/>
+    </svg>
+    <span class="sym-label">Load Center</span>
+  </div>
+  <div class="sym-item">
+    <svg width="46" height="26" viewBox="0 0 46 26" fill="none" stroke="#00E676" stroke-width="1.6">
+      <line x1="0" y1="13" x2="10" y2="13"/>
+      <line x1="10" y1="5" x2="10" y2="21"/>
+      <line x1="10" y1="13" x2="30" y2="5"/>
+      <line x1="30" y1="5" x2="30" y2="21"/>
+      <line x1="30" y1="13" x2="46" y2="13"/>
+    </svg>
+    <span class="sym-label">NO Contact</span>
+  </div>
+</div>
+
+<!-- ════════════ BODY ════════════ -->
+<div class="body-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="side-sec">
+      <div class="side-heading">Core Skills</div>
+      <span class="skill-tag">Panel Assembly</span>
+      <span class="skill-tag">Load Centers</span>
+      <span class="skill-tag">Transformers</span>
+      <span class="skill-tag">Circuit Breakers</span>
+      <span class="skill-tag">LV / MV Systems</span>
+      <span class="skill-tag">FAT Support</span>
+      <span class="skill-tag">QA / QC</span>
+      <span class="skill-tag">PLC Monitoring</span>
+      <span class="skill-tag">Sensors &amp; Robots</span>
+      <span class="skill-tag">Wiring Diagrams</span>
+      <span class="skill-tag">SLD / Schematics</span>
+      <span class="skill-tag">BOM Verification</span>
+      <span class="skill-tag">AutoCAD Electrical</span>
+      <span class="skill-tag">SolidWorks</span>
+      <span class="skill-tag">Revit MEP</span>
+      <span class="skill-tag">Altium Designer</span>
+      <span class="skill-tag">MATLAB</span>
+      <span class="skill-tag">Python</span>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-heading">Standards</div>
+      <ul class="side-list">
+        <li>Canadian Electrical Code (CEC)</li>
+        <li>National Electrical Code (NEC)</li>
+        <li>CSA Standards</li>
+        <li>UL Standards</li>
+        <li>IEEE Standards</li>
+      </ul>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-heading">Education</div>
+      <div class="edu-block">
+        <div class="deg">M.Eng — Electrical &amp; Computer Engineering</div>
+        <div class="inst">University of Windsor</div>
+        <div class="year">MAY 2023 — OCT 2024</div>
+      </div>
+      <div class="edu-block">
+        <div class="deg">B.Eng — Electrical &amp; Electronics Engineering</div>
+        <div class="inst">VJIT</div>
+        <div class="year">MAR 2017 — AUG 2021</div>
+      </div>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-heading">Certifications &amp; Status</div>
+      <div class="cert-item">Active IEEE Member</div>
+      <div class="cert-item">Active OSPE Member</div>
+      <div class="cert-item">Working Towards P.Eng — Engineers Canada</div>
+      <div class="cert-item">Ontario G2 Driver's Licence</div>
+      <div class="cert-item">Willing to Relocate (Any Province)</div>
+      <div class="cert-item">100% Travel Available</div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PROFILE -->
+    <div class="section">
+      <div class="sec-heading"><span class="hl">//</span> Professional Profile</div>
+      <div class="profile-card expandable" onclick="openModal('Professional Profile','Electrical Assembly · Testing · Quality','<strong>Hands-on Electrical Engineer</strong> with a Master\'s degree in Electrical &amp; Computer Engineering and direct industry experience at <strong>Eaton Corporation</strong> in electrical assembly, testing, and quality assurance. Proven track record assembling and testing <strong>LV/MV control panels, load centers, transformers, and all classes of circuit breakers</strong> to CSA, UL, CEC, and NEC standards. Experienced in daily <strong>PLC machine, sensor, and robotic system checks</strong>, and an active participant in <strong>daily standups, monthly reviews, quality meetings, and safety meetings</strong>. Adept at reading complex wiring diagrams and schematics, supporting Factory Acceptance Tests, and maintaining meticulous as-built documentation. Working towards P.Eng licensure; fully authorized to work in Canada with no sponsorship required.')" >
+        Hands-on Electrical Engineer with a <strong>Master's degree in Electrical &amp; Computer Engineering</strong> and direct industry experience at <strong>Eaton Corporation</strong> in electrical assembly, testing, and quality assurance. Proven track record assembling and testing <strong>LV/MV control panels, load centers, transformers, and all classes of circuit breakers</strong> to CSA, UL, CEC, and NEC standards. Experienced in daily <strong>PLC machine, sensor, and robotic system checks</strong>, and an active participant in <strong>daily standups, monthly reviews, quality meetings, and safety meetings</strong>. Adept at reading complex wiring diagrams and schematics, supporting Factory Acceptance Tests, and maintaining meticulous as-built documentation. Working towards P.Eng licensure; fully authorized to work in Canada with no sponsorship required.
+      </div>
+    </div>
+
+    <!-- KEY COMPETENCIES -->
+    <div class="section">
+      <div class="sec-heading"><span class="hl">//</span> Key Competencies</div>
+      <div class="comp-grid">
+        <div class="comp-card c1 expandable" onclick="openModal('Electrical Assembly','Core Competency','Panel wiring and assembly, load centers, busbars, MCCs, LV switchgear builds. Accurate cable termination, torquing to specification, and ensuring builds match engineering schematics exactly.')">
+          <span class="comp-icon">⚡</span>
+          <div class="comp-name">Electrical Assembly</div>
+          <div class="comp-desc">LV panels, MCCs, load centers, busbars, cable terminations &amp; torquing to spec</div>
+        </div>
+        <div class="comp-card c2 expandable" onclick="openModal('Testing &amp; QA','Core Competency','Continuity testing, insulation resistance verification, FAT support and punch-list management. QC checklist completion, visual &amp; dimensional inspection, redline mark-ups, BOM verification, revision control and as-built documentation.')">
+          <span class="comp-icon">🔬</span>
+          <div class="comp-name">Testing &amp; QA</div>
+          <div class="comp-desc">Continuity, insulation resistance, FAT support, QC checklists &amp; punch-lists</div>
+        </div>
+        <div class="comp-card c3 expandable" onclick="openModal('PLC &amp; Robotics','Core Competency','Daily monitoring of PLC machines, sensors, and robotic systems on the production floor. Escalating anomalies to prevent downtime. Experienced in Siemens TIA Portal for PLC &amp; HMI programming and basic control logic.')">
+          <span class="comp-icon">🤖</span>
+          <div class="comp-name">PLC &amp; Robotics</div>
+          <div class="comp-desc">Daily monitoring of PLC machines, sensors &amp; robotic systems; Siemens TIA Portal</div>
+        </div>
+        <div class="comp-card c4 expandable" onclick="openModal('Breakers &amp; Protection','Core Competency','Hands-on experience with the full spectrum of circuit breakers: Moulded Case (MCCBs), Air Circuit (ACBs), and Miniature (MCBs). Fuse selection, protection relay basics, and coordination principles for industrial systems.')">
+          <span class="comp-icon">🔌</span>
+          <div class="comp-name">Breakers &amp; Protection</div>
+          <div class="comp-desc">MCCBs, ACBs, MCBs, fuses, protection relay basics &amp; coordination</div>
+        </div>
+        <div class="comp-card c5 expandable" onclick="openModal('MV / Industrial Systems','Core Competency','Medium-voltage switchgear fundamentals, Variable Frequency Drives (VFDs), motor control principles, industrial control panel assembly and MCC lineups. Experience with short-circuit and protection analysis basics.')">
+          <span class="comp-icon">🏭</span>
+          <div class="comp-name">MV / Industrial</div>
+          <div class="comp-desc">MV switchgear, VFDs, motor control, industrial control panels &amp; MCC lineups</div>
+        </div>
+        <div class="comp-card c6 expandable" onclick="openModal('Design &amp; Documentation','Core Competency','AutoCAD Electrical for schematic and wiring diagram creation, SolidWorks for 3D panel layout reviews, Single-Line Diagrams (SLDs), Bill of Materials (BOM) management, redline mark-ups, and full revision control.')">
+          <span class="comp-icon">📐</span>
+          <div class="comp-name">Design &amp; Docs</div>
+          <div class="comp-desc">AutoCAD Elec., SolidWorks 3D layout, SLDs, BOM, redlines &amp; revision control</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <div class="sec-heading"><span class="hl">//</span> Professional Experience</div>
+
+      <!-- EATON - FEATURED -->
+      <div class="exp-item featured expandable" onclick="openModal('Electrical Assembly / Testing &amp; Quality','Eaton Corporation — Perth, ON | Nov 2025 – Present','<ul><li>Assembled and tested a wide range of Eaton equipment including <strong>industrial switchgear, residential load centers, MV/LV panels, MCCs, transformers, street lighting controls, hydro utility gear, and power plant equipment</strong> — working to CSA, UL, and CEC standards.</li><li>Supported utility substation projects for <strong>Hydro Québec, Toronto Hydro, and Calgary Hydro</strong>, coordinating on substation builds using Eaton equipment.</li><li>Conducted <strong>daily checks on PLC machines, sensors, and robotic systems</strong> on the production floor.</li><li>Participated in <strong>Factory Acceptance Tests (FAT)</strong> for completed switchgear assemblies, capturing punch-list items and confirming as-built drawings.</li><li>Supported <strong>3D panel layout reviews in SolidWorks</strong>, maintained BOMs, and troubleshot wiring discrepancies through QA/QC.</li><li>Actively participated in <strong>daily standups, monthly reviews, quality meetings, and safety meetings</strong>.</li><li><strong>Recognised by management</strong> for proactively identifying process improvement ideas that reduced assembly errors and enhanced quality outcomes.</li></ul>')" >
+        <div class="exp-top">
+          <div>
+            <div class="exp-title-line">
+              <span class="exp-title">Electrical Assembly / Testing &amp; Quality</span>
+              <span class="featured-badge">CURRENT</span>
+            </div>
+            <div class="exp-company">Eaton Corporation — Perth, ON</div>
+          </div>
+          <span class="exp-date">NOV 2025 — PRESENT</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Assembled and tested a wide range of Eaton electrical equipment including <strong>industrial switchgear, residential load centers, MV/LV control panels, MCCs, transformers, street lighting controls, hydro utility gear, and power plant equipment</strong> — working closely with senior engineers to meet CSA, UL, and CEC standards.</li>
+          <li>Supported utility substation projects for clients including <strong>Hydro Québec, Toronto Hydro, and Calgary Hydro</strong>, coordinating on substation builds using Eaton equipment and ensuring deliverables met project specifications and customer requirements.</li>
+          <li>Conducted <strong>daily checks on PLC machines, sensors, and robotic systems</strong> on the production floor, identifying and escalating anomalies to maintain continuous uptime.</li>
+          <li>Participated in <strong>Factory Acceptance Tests (FAT)</strong> for completed switchgear assemblies, capturing punch-list items, coordinating redline mark-ups, and confirming as-built drawings before shipment.</li>
+          <li>Supported <strong>3D panel layout reviews in SolidWorks</strong>, maintained accurate Bills of Materials (BOM), and troubleshot wiring discrepancies through the QA/QC process.</li>
+          <li>Actively participated in <strong>daily standups, monthly engineering reviews, quality meetings, and safety meetings</strong>, ensuring alignment with team goals and workplace safety standards.</li>
+          <li><strong>Recognised by management</strong> for proactively identifying process improvement ideas that contributed to reduced assembly errors and enhanced quality outcomes across panel build operations.</li>
+        </ul>
+        <div class="mtg-tags">
+          <span class="mtg-tag mtg-cyan">Daily Standups</span>
+          <span class="mtg-tag mtg-amber">Monthly Meetings</span>
+          <span class="mtg-tag mtg-magenta">Quality Meetings</span>
+          <span class="mtg-tag mtg-purple">Safety Meetings</span>
+        </div>
+      </div>
+
+      <!-- ROBOTICS COACH -->
+      <div class="exp-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title-line">
+              <span class="exp-title">Robotics Coach</span>
+            </div>
+            <div class="exp-company">Windsor Day Camps — Windsor, ON</div>
+          </div>
+          <span class="exp-date">JAN 2024 — SEP 2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Mentored <strong>50+ students across multiple age groups</strong> in hands-on STEM projects, delivering structured programs in Python, Arduino, Lego Robotics, and web design.</li>
+          <li>Led end-to-end project builds including <strong>sensor integration, motor control, and circuit wiring</strong> on Arduino and Lego platforms, developing students' practical engineering and problem-solving skills.</li>
+          <li>Troubleshot hardware, wiring, and programming issues across all platforms in a fast-paced instructional environment, reinforcing systematic debugging and technical documentation skills.</li>
+        </ul>
+        <div class="mtg-tags">
+          <span class="mtg-tag mtg-cyan">Python Projects</span>
+          <span class="mtg-tag mtg-green">Arduino Builds</span>
+          <span class="mtg-tag mtg-amber">Lego Robotics</span>
+          <span class="mtg-tag mtg-purple">Web Design</span>
+        </div>
+      </div>
+
+      <!-- WIPRO -->
+      <div class="exp-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title-line">
+              <span class="exp-title">Project Engineer</span>
+            </div>
+            <div class="exp-company">Wipro — Hyderabad, India</div>
+          </div>
+          <span class="exp-date">OCT 2021 — APR 2023</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Performed <strong>SAP Basis administration</strong> including system installation, configuration, performance monitoring, user management, transport management, and patch upgrades across development, QA, and production landscapes.</li>
+          <li>Resolved SAP Basis incidents and service requests within SLA, ensuring system stability and accurate reporting across multiple client environments.</li>
+          <li>Worked within <strong>Agile/Scrum methodology</strong> — participated in daily standups, sprint planning, scrum meetings, monthly update meetings, and performance reviews to ensure on-time delivery.</li>
+          <li>Conducted data analysis using <strong>Python and SQL</strong> for data extraction, transformation, and visualization to support business reporting.</li>
+        </ul>
+        <div class="mtg-tags">
+          <span class="mtg-tag mtg-cyan">Daily Standups</span>
+          <span class="mtg-tag mtg-amber">Monthly Updates</span>
+          <span class="mtg-tag mtg-magenta">Scrum Meetings</span>
+          <span class="mtg-tag mtg-purple">Performance Reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AWARDS & RECOGNITION -->
+    <div class="section">
+      <div class="sec-heading"><span class="hl">//</span> Awards &amp; Recognition</div>
+      <div class="awards-grid">
+        <div class="award-card">
+          <div class="award-icon">🏆</div>
+          <div class="award-content">
+            <div class="award-title">Management Recognition — Process Improvement</div>
+            <div class="award-org">Eaton Corporation · Perth, ON · 2025–2026</div>
+            <div class="award-desc">Acknowledged by engineering management for consistently identifying and presenting ideas for process improvements on the production floor. Contributions helped reduce assembly errors, improve workflow efficiency, and enhance quality outcomes across LV panel build operations.</div>
+          </div>
+        </div>
+        <div class="award-card">
+          <div class="award-icon">💡</div>
+          <div class="award-content">
+            <div class="award-title">Continuous Improvement Contributions</div>
+            <div class="award-org">Eaton Corporation · Perth, ON · 2025–2026</div>
+            <div class="award-desc">Proposed and communicated workflow optimizations during quality and safety meetings that were reviewed for implementation across panel build operations — demonstrating initiative and ownership beyond assigned responsibilities.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYMBOL LEGEND -->
+    <div class="section">
+      <div class="sym-legend">
+        <div class="sym-card">
+          <svg width="44" height="22" viewBox="0 0 44 22" fill="none" stroke="#00D4FF" stroke-width="1.6">
+            <line x1="0" y1="11" x2="10" y2="11"/><rect x="10" y="4" width="24" height="14" rx="1"/><line x1="34" y1="11" x2="44" y2="11"/>
+          </svg>
+          <span class="sym-name">Resistor</span>
+        </div>
+        <div class="sym-card">
+          <svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#00D4FF" stroke-width="1.6">
+            <line x1="0" y1="11" x2="16" y2="11"/><line x1="16" y1="2" x2="16" y2="20"/><line x1="20" y1="2" x2="20" y2="20"/><line x1="20" y1="11" x2="40" y2="11"/>
+          </svg>
+          <span class="sym-name">Capacitor</span>
+        </div>
+        <div class="sym-card">
+          <svg width="52" height="22" viewBox="0 0 52 22" fill="none" stroke="#00D4FF" stroke-width="1.6">
+            <line x1="0" y1="11" x2="6" y2="11"/><path d="M6,11 Q9,3 12,11 Q15,19 18,11 Q21,3 24,11 Q27,19 30,11 Q33,3 36,11 Q39,19 42,11"/><line x1="42" y1="11" x2="52" y2="11"/>
+          </svg>
+          <span class="sym-name">Inductor</span>
+        </div>
+        <div class="sym-card">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#00D4FF" stroke-width="1.6">
+            <line x1="14" y1="0" x2="14" y2="10"/><line x1="3" y1="10" x2="25" y2="10"/><line x1="6" y1="16" x2="22" y2="16"/><line x1="10" y1="22" x2="18" y2="22"/>
+          </svg>
+          <span class="sym-name">Ground</span>
+        </div>
+        <div class="sym-card">
+          <svg width="52" height="26" viewBox="0 0 52 26" fill="none" stroke="#FFAA00" stroke-width="1.6">
+            <line x1="0" y1="13" x2="8" y2="13"/><path d="M8,13 Q11,5 14,13 Q17,21 20,13 Q23,5 26,13"/><path d="M26,13 Q29,5 32,13 Q35,21 38,13 Q41,5 44,13"/><line x1="44" y1="13" x2="52" y2="13"/><line x1="26" y1="4" x2="26" y2="22" stroke-dasharray="3,2"/>
+          </svg>
+          <span class="sym-name">Transformer</span>
+        </div>
+        <div class="sym-card">
+          <svg width="44" height="26" viewBox="0 0 44 26" fill="none" stroke="#FFAA00" stroke-width="1.6">
+            <line x1="0" y1="13" x2="12" y2="13"/><circle cx="22" cy="13" r="9"/><line x1="15" y1="19" x2="29" y2="7"/><line x1="31" y1="13" x2="44" y2="13"/>
+          </svg>
+          <span class="sym-name">C/Breaker</span>
+        </div>
+        <div class="sym-card">
+          <svg width="36" height="26" viewBox="0 0 36 26" fill="none" stroke="#00E676" stroke-width="1.6">
+            <circle cx="18" cy="13" r="10"/>
+            <text x="12" y="18" font-size="11" fill="#00E676" stroke="none" font-family="Share Tech Mono, monospace" font-weight="bold">M</text>
+            <line x1="0" y1="13" x2="8" y2="13"/><line x1="28" y1="13" x2="36" y2="13"/>
+          </svg>
+          <span class="sym-name">Motor</span>
+        </div>
+        <div class="sym-card">
+          <svg width="46" height="26" viewBox="0 0 46 26" fill="none" stroke="#00E676" stroke-width="1.6">
+            <line x1="0" y1="13" x2="10" y2="13"/><line x1="10" y1="4" x2="10" y2="22"/><line x1="10" y1="13" x2="30" y2="4"/><line x1="30" y1="4" x2="30" y2="22"/><line x1="30" y1="13" x2="46" y2="13"/>
+          </svg>
+          <span class="sym-name">NO Contact</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-name">Carey <span>Israel</span></div>
+  <div class="footer-contact">
+    <strong>careyisrael3@gmail.com</strong><br>
+    Perth, ON &nbsp;·&nbsp; (647)-746-1311
+  </div>
+</div>
+
+<!-- ════════════ MODAL OVERLAY ════════════ -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModalBtn()" title="Close">✕</button>
+    <div class="modal-back" onclick="closeModalBtn()">Back</div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-subtitle" id="modal-subtitle"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ════════════ ELECTRICAL ANIMATIONS JS ════════════ -->
+<script>
+/* ── Modal expand system ── */
+function openModal(title, subtitle, body) {
+  document.getElementById('modal-title').innerHTML = title;
+  document.getElementById('modal-subtitle').innerHTML = subtitle;
+  document.getElementById('modal-body').innerHTML = body;
+  const overlay = document.getElementById('modal');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModalBtn() {
+  const overlay = document.getElementById('modal');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    closeModalBtn();
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModalBtn();
+});
+
+/* ── Circuit node sparks — small glowing dots that travel along horizontal rules ── */
+(function(){
+  const nodes = document.querySelectorAll('.sec-heading');
+  nodes.forEach(h => {
+    const spark = document.createElement('span');
+    spark.style.cssText = `
+      position:absolute; top:50%; right:0;
+      width:6px; height:6px; border-radius:50%;
+      background:#00D4FF;
+      box-shadow: 0 0 8px #00D4FF, 0 0 16px #00D4FF;
+      transform:translateY(-50%);
+      pointer-events:none;
+      opacity:0;
+    `;
+    h.style.position = 'relative';
+    h.appendChild(spark);
+    let pos = 0; let active = false;
+    setInterval(() => {
+      if(active) return;
+      active = true; pos = 100;
+      spark.style.opacity = '1';
+      const go = setInterval(() => {
+        pos -= 1.2;
+        spark.style.right = pos + '%';
+        if(pos <= 0){ clearInterval(go); spark.style.opacity='0'; active=false; pos=100; spark.style.right='0'; }
+      }, 12);
+    }, 3000 + Math.random()*4000);
+  });
+})();
+
+/* ── Entrance: fade-up sections as they scroll into view ── */
+(function(){
+  const els = document.querySelectorAll('.section, .exp-item, .comp-card, .edu-block');
+  els.forEach((el,i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = `opacity 0.55s ease ${i*0.04}s, transform 0.55s ease ${i*0.04}s`;
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+})();
+
+
+
+</script>
+</body>
+</html>
